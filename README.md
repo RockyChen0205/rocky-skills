@@ -19,11 +19,8 @@
 
 ## Structure
 
-- `sources/`: synchronized local skills from `~/.agents/skills`,
-  `~/.codex/skills`, `~/.codex/vendor_imports/skills`, and
-  `~/.claude/skills`.
 - `engineer/`: skills for engineering workflow, project continuity, and development handoff.
-- `academic/`: skills for academic writing, paper analysis, citation grounding, and related research tasks.
+- `academic/`: skills for academic writing, paper analysis, and related research tasks.
   - `obsidian/`: Obsidian vault workflow - paper indexing, survey, and sync.
   - `general/`: General academic skills - writing, translation, review, etc.
 
@@ -84,12 +81,6 @@
 
 ### 通用学术技能 (academic/general/)
 
-#### [paper-citation-grounder](./academic/general/paper-citation-grounder/)
-在论文中查找、验证、放置并可选地写入可靠的引用，同时避免虚构引用和引用聚类。
-
-**输入**: 论文草稿（Markdown/LaTeX）、待验证的引用声明
-**输出**: 经过验证的引用、引用位置建议、引用报告
-
 #### [Humanizer-zh](./academic/general/Humanizer-zh/) ([原始仓库](https://github.com/op7418/Humanizer-zh))
 中文版 AI 写作去痕工具，基于维基百科 "Signs of AI writing" 指南，帮助将 AI 生成的内容改写得更自然、更像人类书写。
 
@@ -108,56 +99,24 @@
 **输入**: 源语言文本、目标语言、翻译模式（quick/normal/refined）、术语表（可选）
 **输出**: 翻译后的目标语言文本、术语一致性检查报告
 
-#### [ml-paper-writing](./academic/general/ml-paper-writing/) ([原始仓库](https://github.com/Orchestra-Research/AI-Research-SKILLs/tree/main/20-ml-paper-writing))
-为 NeurIPS、ICML、ICLR、ACL、AAAI、COLM 等顶级会议撰写 publication-ready 的 ML/AI 论文。包含 LaTeX 模板、引用验证工作流以及来自顶级研究者的写作最佳实践。
-
-**输入**: 研究代码仓库、实验结果、初步草稿（可选）
-**输出**:
-- 完整的论文草稿（LaTeX/Markdown）
-- 经过验证的引用列表（BibTeX）
-- 符合会议格式的提交文件
-
-#### [ljg-xray-paper](./academic/general/ljg-xray-paper/) ([原始仓库](https://github.com/lijigang/ljg-skill-xray-paper)) ⚠️ 已修改
-像 X 光机一样解构学术论文，穿透学术黑话，提取核心贡献、关键假设和"餐巾纸公式"级别的洞察。生成结构化分析报告和 ASCII 逻辑图。
-
-**修改说明**: 对原始 skill 进行了以下修改：
-- 文件名格式改为 `{论文完整标题}_xray-read.md`
-- 保存路径由用户指定（不再固定到 ~/Documents/notes/）
-- 移除了自动生成后自动打开文件的步骤
-
-**输入**: 论文 PDF 路径、文本内容或论文链接
-**输出**:
-- Markdown 分析报告（文件名：`{论文标题}_xray-read.md`）
-- 包含：核心痛点、解题机制、创新增量、批判性边界、ASCII 逻辑图、餐巾纸公式
-
 #### [peer-review](./academic/general/peer-review/) ([原始仓库](https://github.com/davila7/claude-code-templates/tree/main/cli-tool/components/skills/scientific/peer-review))
 系统性同行评审工具包。评估方法论、统计方法、研究设计、可复现性、伦理规范、图表完整性、报告标准。支持跨学科手稿和基金申请的评审。
 
 **输入**: 待评审的论文手稿、基金申请或研究提案
 **输出**: 结构化评审意见、改进建议、评分表
 
-#### [arxiv-search](./academic/general/arxiv-search/) ([原始仓库](https://github.com/langchain-ai/deepagents/tree/main/libs/deepagents-cli/examples/skills/arxiv-search))
-搜索 arXiv 预印本数据库，获取物理学、数学、计算机科学、量化生物学、量化金融、统计学等领域的最新研究成果。在论文正式发表前获取最新研究动态。
-
-**输入**: 搜索关键词（如 "neural networks protein structure"、"single cell RNA-seq"）
-**输出**: 相关论文列表，包含标题、摘要、作者、arXiv ID 等信息
-
 ## Attribution
 
 - **Humanizer-zh**: [op7418](https://github.com/op7418)
 - **humanizer**: [blader](https://github.com/blader)
 - **baoyu-translate**: [JimLiu](https://github.com/JimLiu)
-- **ml-paper-writing**: [Orchestra Research](https://github.com/Orchestra-Research)
-- **ljg-xray-paper**: [lijigang](https://github.com/lijigang) (modified by RockyChen0205)
 - **peer-review**: [davila7](https://github.com/davila7/claude-code-templates)
-- **arxiv-search**: [LangChain AI](https://github.com/langchain-ai/deepagents)
-- **alphaxiv-paper-lookup**: [AlphaXiv](https://www.alphaxiv.org)
 
 Other skills are custom implementations.
 
 ## 使用说明
 
-这些 skills（如 `/humanizer-zh`、`/baoyu-translate`、`/ljg-xray-paper` 等）只是给到一个思考框架，要做到对自己好用，需要你和 agent 一起打磨调教。每个 skill 的默认行为可能不完全符合你的个人工作流，建议：
+这些 skills（如 `/humanizer-zh`、`/baoyu-translate` 等）只是给到一个思考框架，要做到对自己好用，需要你和 agent 一起打磨调教。每个 skill 的默认行为可能不完全符合你的个人工作流，建议：
 
 1. 先试用几次，观察输出是否符合预期
 2. 根据实际使用情况调整 prompt 和参数
